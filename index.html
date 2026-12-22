@@ -469,6 +469,7 @@ html[data-theme="dark"] .d-price{color:var(--gold-bright)}
 <script src="img-data-29.js"></script>
 <script src="img-data-30.js"></script>
 <script src="img-data-31.js"></script>
+<script src="img-data-32.js"></script>
 <script>
 var MESSENGER_URL="https://m.me/100023749298830";
 var CAT_LABEL={iphone:"iPhone",phukien:"Phụ kiện điện thoại",congnghe:"Đồ công nghệ"};
@@ -601,6 +602,10 @@ var PRODUCTS = [
   {cat:"iphone", model:"iPhone 14 Plus", storage:"256GB", ghost:"14", chip:"Bản Nhật", specs:["Bản Nhật, sim vật lý"], price:10.5, label:"10m5", imgs:gal("scan2121-ip14plus256b",[1,2,3,4])},
   {cat:"iphone", model:"iPhone 15 Pro", storage:"128GB", ghost:"15", chip:"Keng áp", specs:["Keng áp"], price:14, label:"14m", imgs:gal("scan2121-ip15pro128a",[1,2,3,4])},
   {cat:"iphone", model:"iPhone 15 Pro", storage:"128GB", ghost:"15", chip:"Keng áp", specs:["Keng áp"], price:14, label:"14m", imgs:gal("scan2121-ip15pro128b",[1,3,5])},
+  {cat:"iphone", model:"iPhone 15 Pro Max", storage:"256GB", ghost:"15", chip:"Hàng nét", specs:["Lô hàng nét"], price:17.5, label:"17m5", imgs:gal("scan2221-ip15prm256net",[1,2,3,5])},
+  {cat:"iphone", model:"iPhone 15 Pro Max", storage:"256GB", ghost:"15", chip:"98% zin áp", specs:["Hàng 98%","Zin áp","Màn hơi ám nhẹ"], price:15, label:"15m", imgs:gal("scan2221-ip15prm256am",[1,2,3,4])},
+  {cat:"iphone", model:"iPhone 15 Pro Max", storage:"1TB", ghost:"15", chip:"Zin, màn zin", specs:["Hơi trầy tí","Zin, chưa sửa main","Màn zin"], price:18, label:"18m", imgs:gal("scan2221-ip15prm1tb",[1,2,3,4])},
+  {cat:"iphone", model:"iPhone 15 Pro Max", storage:"512GB", ghost:"15", chip:"Zin nguyên ốc", specs:["Chưa ép kính, chưa đánh kính","Zin nguyên ốc"], price:18.79, label:"18m790", imgs:gal("scan2221-ip15prm512",[1])},
   {cat:"phukien", cats:["phukien","congnghe"], model:"Cáp rút 3in1 Baseus", storage:"3in1", chip:"Baseus", specs:["Hộp hơi xấu nhẹ"], price:0.149, label:"149k", imgs:gal("pk-bai01",[1,2])},
   {cat:"phukien", cats:["phukien","congnghe"], model:"Củ sạc Baseus PicoGo GaN 67W", storage:"GaN 67W", chip:"GaN 67W", specs:["2 cổng C + 1 USB"], price:0.4, label:"400k", imgs:gal("pk-bai02",[1,2])},
   {cat:"phukien", cats:["phukien","congnghe"], model:"Củ sạc VOLTME Revo 35 Duo", storage:"35W", chip:"35W", specs:["35W"], price:0.219, label:"219k", imgs:gal("pk-bai03",[1,2])},
@@ -618,7 +623,8 @@ var PRODUCTS = [
   {cat:"phukien", cats:["phukien","congnghe"], model:"Tai nghe Baseus chân Type-C", storage:"Type-C", chip:"Type-C", specs:["Có mic"], price:0.249, label:"249k", imgs:gal("pk-bai15",[1])},
   {cat:"phukien", cats:["phukien","congnghe"], model:"Sạc dự phòng Belkin BoostCharge Pro 10.000mAh", storage:"PD 20W · MFi", chip:"Belkin", specs:["PD 20W, chuẩn MFi","Sạc được Apple Watch"], price:0.4, label:"400k", imgs:gal("pk-bai16",[1,2])},
   {cat:"phukien", cats:["phukien","congnghe"], model:"Cáp Anker Zolo 240W", storage:"240W · 1.8m", chip:"Anker", specs:["Dài 1.8m"], price:0.149, label:"149k", unit:"/sợi", imgs:gal("pk-bai17",[1,2,3])},
-  {cat:"phukien", cats:["phukien","congnghe"], model:"Sạc dự phòng Anker 535 20.000mAh", storage:"30W", chip:"Anker 535", specs:["20.000mAh","Công suất 30W","New, no box"], price:0.349, label:"349k", imgs:gal("scan1712-anker535",[1,2])}
+  {cat:"phukien", cats:["phukien","congnghe"], model:"Sạc dự phòng Anker 535 20.000mAh", storage:"30W", chip:"Anker 535", specs:["20.000mAh","Công suất 30W","New, no box"], price:0.349, label:"349k", imgs:gal("scan1712-anker535",[1,2])},
+  {cat:"phukien", cats:["phukien","congnghe"], model:"Sạc dự phòng Selore & S-Global kèm cáp rút", storage:"Kèm cáp rút", chip:"Selore", specs:["Kèm cáp rút 60cm","Kèm cáp móc treo C to L","Đen / xanh"], price:0.34, label:"340k", imgs:gal("scan2221-selore",[1])}
 ];
 PRODUCTS.forEach(function(p,i){p.idx=i;});
 function fmtNum(p){return String(Math.round(p.price*1000000)).replace(/\B(?=(\d{3})+(?!\d))/g,".");}
