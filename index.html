@@ -470,7 +470,7 @@ html[data-theme="dark"] .d-price{color:var(--gold-bright)}
 <script src="img-data-30.js"></script>
 <script src="img-data-31.js"></script>
 <script src="img-data-32.js"></script>
-<script src="img-data-33.js"></script>
+<script src="img-data-33.js"></script><script src="img-data-34.js"></script><script src="img-data-35.js"></script><script src="img-data-36.js"></script>
 <script>
 var MESSENGER_URL="https://m.me/100023749298830";
 var CAT_LABEL={iphone:"iPhone",phukien:"Phụ kiện điện thoại",congnghe:"Đồ công nghệ"};
@@ -489,6 +489,13 @@ var PRODUCTS = [
   {cat:"iphone", model:"iPhone 12 Pro Max", storage:"256GB", ghost:"12", chip:"256GB giá mềm", specs:[], price:7, label:"7m", imgs:gal("ip12prm10",[1, 2, 3, 4])},
   {cat:"iphone", model:"iPhone 12 Pro Max", storage:"128GB", ghost:"12", chip:"Mới về", specs:[], price:10, label:"10m", imgs:gal("ip12prm11",[1, 2, 3])},
   {cat:"iphone", model:"iPhone 16 Plus", storage:"128GB", ghost:"16", chip:"Mới về", hot:true, specs:["99%","Pin 92%"], price:14.5, label:"14m5", imgs:gal("scan1512-ip16plus92",[1,2,3,4,5,6])},
+  {cat:"iphone", model:"iPhone 14 Plus", storage:"128GB", ghost:"14", chip:"New active on", specs:["New active on", "Pin zin 100%", "Sạc 0 lần"], price:null, label:"Inbox", priceText:"Inbox báo giá", imgs:gal("pending14plus128-new",[1, 2, 3, 4])},
+  {cat:"iphone", model:"iPhone 11 Pro Max", storage:"256GB", ghost:"11", chip:"Zin nguyên con", specs:["Zin nguyên con"], price:null, label:"Inbox", priceText:"Inbox báo giá", imgs:gal("pending11prm256-zin",[1, 2, 3, 4])},
+  {cat:"iphone", model:"iPhone 14 Pro", storage:"128GB", ghost:"14", chip:"Keng áp · pin 99%", specs:["Keng áp", "Pin 99%"], price:null, label:"12trxx", priceText:"12trxx — inbox báo giá chính xác", imgs:gal("pending14pro128-12trxx",[1, 2, 3, 4, 5, 6])},
+  {cat:"iphone", model:"iPhone 15 Pro Max", storage:"256GB", ghost:"15", chip:"Zin nguyên bản", hot:true, specs:["Zin nguyên bản nhà sản xuất", "Bảo hành 1 tháng: 17.000.000đ", "Bảo hành 6 tháng: 17.500.000đ"], price:17, label:"17m / 17m5", priceText:"17.000.000đ (BH 1 tháng) / 17.500.000đ (BH 6 tháng)", imgs:gal("pending15prm256-both-warranty",[1, 2, 3])},
+  {cat:"iphone", model:"iPhone 14 Pro Max", storage:"128GB", ghost:"14", chip:"New nguyên bản", specs:["New nguyên bản", "Giá học sinh"], price:null, label:"14trxx", priceText:"14trxx — inbox báo giá chính xác", imgs:gal("pending14prm128-14trxx",[1, 2, 3, 4, 5])},
+  {cat:"iphone", model:"iPhone 14 Pro Max", storage:"256GB", ghost:"14", chip:"Giảm giá lần 3", specs:["Giảm giá lần 3"], price:null, label:"Inbox", priceText:"Inbox báo giá", imgs:gal("pending14prm256-giam3",[1, 3, 4, 5])},
+  {cat:"iphone", model:"iPhone 14 Pro Max", storage:"1TB", ghost:"14", chip:"Keng · pin 100%", hot:true, specs:["Keng", "Pin 100%"], price:null, label:"Inbox", priceText:"Inbox báo giá", imgs:gal("pending14prm1tb-keng-pin100",[1, 2, 4, 5])},
   {cat:"phukien", cats:["phukien","congnghe"], model:"Củ sạc Baseus 67W kèm cáp rút", storage:"67W", chip:"67W", specs:["Kèm cáp rút dài 1m","Sạc nhanh điện thoại, máy tính bảng, laptop","Còn 4 chiếc"], price:0.429, label:"429k", imgs:gal("scan1512-baseus67w",[1])},
   {cat:"iphone", model:"iPhone 16 Plus", storage:"128GB", ghost:"16", chip:"Mới về", hot:true, specs:["99%","Zin áp chưa bung","Pin 93%"], price:14.5, label:"14m5", imgs:gal("thao1412c-bai01",[1,2,3,4,5])},
   {cat:"iphone", model:"iPhone 14 Pro Max", storage:"256GB", ghost:"14", chip:"Giá mềm", hot:true, specs:["Mực giữa màn"], price:10.5, label:"10m5", imgs:gal("thao1412b-bai01",[1,2,3,4])},
@@ -631,8 +638,8 @@ var PRODUCTS = [
 ];
 PRODUCTS.forEach(function(p,i){p.idx=i;});
 function fmtNum(p){return String(Math.round(p.price*1000000)).replace(/\B(?=(\d{3})+(?!\d))/g,".");}
-function fmtPrice(p){return (p.prefix||"")+fmtNum(p)+"đ"+(p.unit||"");}
-function priceHtml(p){return (p.prefix?'<span class="from">'+p.prefix+"</span>":"")+fmtNum(p)+"đ"+(p.unit?"<small>"+p.unit+"</small>":"");}
+function fmtPrice(p){if(p.priceText)return p.priceText;return (p.prefix||"")+fmtNum(p)+"đ"+(p.unit||"");}
+function priceHtml(p){if(p.priceText)return esc(p.priceText);return (p.prefix?'<span class="from">'+p.prefix+"</span>":"")+fmtNum(p)+"đ"+(p.unit?"<small>"+p.unit+"</small>":"");}
 function fullName(p){return p.model+(p.cat==="iphone"&&p.storage!=="Còn 10 cây"?" "+p.storage:"");}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function norm(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d");}
@@ -663,13 +670,13 @@ function renderCatalog(){
   var list=PRODUCTS.filter(function(p){
     if(!inCat(p,state.cat))return false;
     if(state.q){
-      var hay=norm(fullName(p)+" "+p.storage+" "+p.specs.join(" ")+" "+(p.chip||""));
+      var hay=norm(fullName(p)+" "+p.storage+" "+p.specs.join(" ")+" "+(p.chip||"")+" "+(p.priceText||"")+" "+(p.label||""));
       if(hay.indexOf(state.q)===-1)return false;
     }
     return true;
   });
-  if(state.sort==="asc")list=list.slice().sort(function(a,b){return a.price-b.price;});
-  if(state.sort==="desc")list=list.slice().sort(function(a,b){return b.price-a.price;});
+  if(state.sort==="asc")list=list.slice().sort(function(a,b){var x=a.price==null?Infinity:a.price,y=b.price==null?Infinity:b.price;return x-y;});
+  if(state.sort==="desc")list=list.slice().sort(function(a,b){var x=a.price==null?-Infinity:a.price,y=b.price==null?-Infinity:b.price;return y-x;});
   document.getElementById("grid").innerHTML=list.map(cardHtml).join("");
   document.getElementById("empty").classList.toggle("show",!list.length);
   document.getElementById("count").innerHTML="<b>"+list.length+"</b> món";
